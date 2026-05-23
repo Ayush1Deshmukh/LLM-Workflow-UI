@@ -70,5 +70,33 @@ The application will be available at `http://localhost:3000`.
 - **Backend Graph Validation**: Prevents recursive execution errors by enforcing strict Directed Acyclic Graph (DAG) structural verification on the FastAPI server before runtime.
 - **CSS Architecture**: Employs scalable `:root` custom properties mapping out semantic tokens (backgrounds, borders, shadows) which enables a highly performant theme switch.
 
+## 🌍 Deployment Guide (Free & Fast)
+
+This project is configured to be deployed easily using free tiers of modern hosting platforms.
+
+### 1. Deploy the Backend (FastAPI) on Render
+1. Create a free account on [Render](https://render.com/).
+2. Click **New +** and select **Web Service**.
+3. Connect your GitHub repository.
+4. Set the following configuration:
+   - **Root Directory**: `backend`
+   - **Environment**: Python 3
+   - **Build Command**: `pip install -r requirements.txt`
+   - **Start Command**: `uvicorn main:app --host 0.0.0.0 --port $PORT`
+5. Click **Advanced** and add an Environment Variable:
+   - `GEMINI_API_KEY` = *your_google_ai_studio_api_key*
+6. Click **Create Web Service**. Once deployed, copy your backend URL (e.g., `https://your-backend.onrender.com`).
+
+### 2. Deploy the Frontend (React) on Vercel
+1. Create a free account on [Vercel](https://vercel.com/).
+2. Click **Add New Project** and import your GitHub repository.
+3. In the "Configure Project" step, change the **Root Directory** to `frontend`.
+4. Expand the **Environment Variables** section.
+5. Add the following variable so the frontend knows where to reach your deployed backend:
+   - `REACT_APP_API_URL` = *your_render_backend_url* (e.g. `https://your-backend.onrender.com`)
+6. Click **Deploy**.
+
+*That's it! Your AI-powered Pipeline Architect is now live on the web for free.*
+
 ---
 *Built as a frontend technical assessment project.*
